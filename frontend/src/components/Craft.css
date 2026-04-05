@@ -1,0 +1,205 @@
+.craft {
+  padding: var(--space-xl) 0;
+  background: var(--color-deep);
+  position: relative;
+  overflow: hidden;
+}
+
+.craft::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-border-bright), transparent);
+}
+
+/* Background large text */
+.craft__bg-text {
+  position: absolute;
+  right: -5%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-serif);
+  font-size: clamp(10rem, 20vw, 20rem);
+  font-weight: 300;
+  color: rgba(200, 230, 245, 0.02);
+  letter-spacing: 0.1em;
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
+
+/* Layout */
+.craft__layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: start;
+}
+
+/* Left */
+.craft__left {
+  position: sticky;
+  top: 8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.craft__title {
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.0;
+  color: var(--color-white);
+}
+
+.craft__title em {
+  font-style: italic;
+  color: var(--color-ice);
+}
+
+.craft__body {
+  font-size: 0.95rem;
+  color: var(--color-text-dim);
+  line-height: 1.9;
+  max-width: 400px;
+}
+
+/* Badge */
+.craft__badge {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin-top: 1rem;
+}
+
+.craft__badge-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--color-border-bright);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface);
+}
+
+.craft__badge-num {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--color-ice);
+  line-height: 1;
+}
+
+.craft__badge-text {
+  font-family: var(--font-display);
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.craft__badge-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 230, 245, 0.08);
+  animation: rotate-slow 20s linear infinite;
+}
+
+.craft__badge-ring::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  background: var(--color-gold);
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+/* Steps */
+.craft__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+}
+
+.craft__step {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 1.5rem;
+  padding: 2.5rem 0;
+  border-bottom: 1px solid var(--color-border);
+  position: relative;
+}
+
+.craft__step:first-child {
+  padding-top: 0;
+}
+
+.craft__step:last-child {
+  border-bottom: none;
+}
+
+.craft__step-number {
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--color-gold);
+  letter-spacing: 0.05em;
+  padding-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+.craft__step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.craft__step-title {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 300;
+  color: var(--color-white);
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.craft__step-desc {
+  font-size: 0.9rem;
+  color: var(--color-text-dim);
+  line-height: 1.8;
+}
+
+.craft__step-connector {
+  display: none;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .craft__layout {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .craft__left {
+    position: static;
+  }
+
+  .craft__title {
+    font-size: clamp(2.2rem, 8vw, 3.5rem);
+  }
+}
